@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIBCN - Vive el triatlón en Barcelona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo-link">
+        <img src="img/logo1.png" alt="TRIBCN Logo" class="logo">
+    </a>
+    <nav>
+        <a href="posts.html">Posts</a>
+        <a href="add.route.html">Añadir Ruta</a>
+        <a href="run.html">Run</a>
+        <a href="swim.html">Swim</a>
+        <a href="bike.html">Bike</a>
+        <a href="highlightedtoday.html">Destacado Hoy</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <a href="index.html" class="hero-logo-link">
+            <img src="img/logo.png" alt="TRIBCN Logo Principal" class="hero-logo">
+        </a>
+        <p>Vive el triatlón en Barcelona</p>
+
+        <div class="cards">
+            <a href="run.html" class="card">
+                <img src="img/run-icon.svg" alt="Run">
+                <h3>Atletismo</h3>
+                <p>Loops urbanos y rutas naturales</p>
+            </a>
+
+            <a href="bike.html" class="card">
+                <img src="img/bike-icon.svg" alt="Bike">
+                <h3>Ciclismo</h3>
+                <p>Rutas por carretera en el Maresme</p>
+            </a>
+
+            <a href="swim.html" class="card">
+                <img src="img/swim-icon.svg" alt="Swim">
+                <h3>Natación</h3>
+                <p>Playas seguras y aguas abiertas</p>
+            </a>
+        </div>
+    </div>
+</section>
+<section class="featured-routes">
+    <h2>Rutas Destacadas</h2>
+    <p class="section-subtitle">
+        Explora las mejores opciones de entrenamiento en Barcelona
+    </p>
+
+    <div class="filters">
+        <button class="filter-btn active" data-sport="cycling">Ciclismo</button>
+        <button class="filter-btn" data-sport="running">Atletismo</button>
+        <button class="filter-btn" data-sport="swimming">Natación</button>
+    </div>
+
+    <div class="routes-grid">
+
+        <a href="routeex1.html" class="route-card" data-sport="cycling">
+            <img src="img/route1.jpg" alt="Ruta Maresme">
+            <span class="badge moderate">Moderado</span>
+            <h3>Loop Maresme Norte</h3>
+            <p>Mataró - Arenys de Mar</p>
+        </a>
+
+        <a href="routeex2.html" class="route-card" data-sport="cycling">
+            <img src="img/route2.jpg" alt="Montseny">
+            <span class="badge hard">Difícil</span>
+            <h3>Subida al Montseny</h3>
+            <p>Sant Celoni - Turó de l'Home</p>
+        </a>
+
+        <a href="routeex3.html" class="route-card" data-sport="cycling">
+            <img src="img/route3.jpg" alt="Vallès">
+            <span class="badge easy">Fácil</span>
+            <h3>Loop Vallès Oriental</h3>
+            <p>Granollers - Cardedeu</p>
+        </a>
+
+
+        <div class="no-routes-message" id="noRoutesMessage">
+            <div class="message-content">
+                <h3>¡Vaya! No hay rutas disponibles ahora mismo</h3>
+                <p>Prueba con otra categoría o vuelve más tarde.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</section>
+<section class="share-route">
+    <h2>Comparte tus Rutas</h2>
+    <p class="section-subtitle">
+        ¿Conoces una ruta increíble? Compártela con la comunidad TriBarcelona
+    </p>
+
+    <div class="share-grid">
+
+        <form class="route-form">
+            <div class="form-group">
+                <label for="name">Nombre</label>
+                <input type="text" id="name" placeholder="Tu nombre">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="tu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="route-name">Nombre de la Ruta</label>
+                <input type="text" id="route-name" placeholder="Ej: Loop Maresme Norte">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descripción / Sugerencia</label>
+                <textarea id="description" rows="4" placeholder="Cuéntanos sobre la ruta, ubicación, características especiales..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Sugerencia</button>
+        </form>
+
+
+        <div class="info-column">
+
+            <div class="info-box contact-box">
+                <h3>Email</h3>
+                <p>Contáctanos directamente</p>
+                <a href="mailto:info@tribcn.com" class="email-link">info@tribcn.com</a>
+            </div>
+
+
+            <div class="info-box clubs-box">
+                <h3>¿Pensando en preparar una prueba?</h3>
+                <p><strong>Encuentra tu club más cercano</strong> y únete a la comunidad. ¡Es mejor no entrenar solo!</p>
+                <a href="https://www.triatlo.org/clubs/" target="_blank" class="club-link">
+                    Ver clubs de la Federación Catalana →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const routeCards = document.querySelectorAll('.route-card');
+        const noRoutesMessage = document.getElementById('noRoutesMessage');
+
+
+        function showNoRoutesMessage() {
+            const visibleCards = document.querySelectorAll('.route-card:not(.hidden)');
+
+            if (visibleCards.length === 0) {
+                noRoutesMessage.classList.add('show');
+            } else {
+                noRoutesMessage.classList.remove('show');
+            }
+        }
+
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+
+
+                this.classList.add('active');
+
+                const sport = this.getAttribute('data-sport');
+
+
+                let hasVisibleRoutes = false;
+
+                routeCards.forEach(card => {
+                    if (sport === 'cycling') {
+
+                        if (card.getAttribute('data-sport') === 'cycling') {
+                            card.classList.remove('hidden');
+                            hasVisibleRoutes = true;
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    } else {
+
+                        card.classList.add('hidden');
+                    }
+                });
+
+
+                showNoRoutesMessage();
+            });
+        });
+    });
+</script>
+</body>
+</html>

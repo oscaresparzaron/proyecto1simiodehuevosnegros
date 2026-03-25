@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIBCN - Natación en Aguas Abiertas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/swimstyle.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo-link">
+        <img src="img/logo1.png" alt="TRIBCN Logo" class="logo">
+    </a>
+    <nav>
+        <a href="posts.html">Posts</a>
+        <a href="add.route.html">Añadir Ruta</a>
+        <a href="run.html">Run</a>
+        <a href="swim.html" class="active">Swim</a>
+        <a href="bike.html">Bike</a>
+        <a href="highlightedtoday.html">Destacado Hoy</a>
+    </nav>
+</header>
+
+<section class="page-header swim-header" style="background-image: url('img/headerswim.png');">
+    <div class="header-overlay"></div>
+    <div class="header-content">
+        <h1>Natación en Aguas Abiertas</h1>
+        <p>Playas, calas y embalses: descubre los mejores puntos para nadar en Barcelona y alrededores</p>
+    </div>
+</section>
+
+<section class="filters-section">
+    <div class="container">
+        <div class="filters-header">
+            <button class="filter-toggle" id="filterToggle">
+                <span></span> Filtrar zonas
+            </button>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre de playa o ubicación...">
+            </div>
+        </div>
+
+        <div class="filters-panel" id="filtersPanel">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <h4>Zona / Región</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="region-filter" value="garraf">
+                            <span class="region-badge garraf-badge">Garraf</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="region-filter" value="maresme">
+                            <span class="region-badge maresme-badge">Maresme</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="region-filter" value="barcelona">
+                            <span class="region-badge barcelona-badge">Barcelona</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="region-filter" value="baixllobregat">
+                            <span class="region-badge baixllobregat-badge">Baix Llobregat</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Tipo de Agua</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="watertype-filter" value="salada">
+                            <span class="water-badge salada">🌊 Salada</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="watertype-filter" value="dulce">
+                            <span class="water-badge dulce">💧 Agua Dulce</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Nivel / Corrientes</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="current-filter" value="tranquilas">
+                            <span class="current-badge calm">🌊 Corrientes suaves</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="current-filter" value="moderadas">
+                            <span class="current-badge moderate-current">🌊🌊 Corrientes moderadas</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="current-filter" value="exigentes">
+                            <span class="current-badge strong">🌊🌊🌊 Corrientes exigentes</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group filter-actions">
+                    <button class="btn-clear" id="clearFilters">Limpiar filtros</button>
+                    <button class="btn-apply" id="applyFilters">Aplicar filtros</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="routes-section">
+    <div class="container">
+        <div class="routes-grid-swim" id="routesGrid">
+            <!-- ==================== ZONA GARRAF ==================== -->
+            <div class="swim-card" data-region="garraf" data-water="salada" data-current="exigentes" data-name="Playa de Garraf" data-travesia="2-4 km">
+                <img src="img/playa1.png" alt="Playa de Garraf">
+                <div class="badge-container">
+                    <span class="badge region-garraf">Garraf</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-strong">Corrientes exigentes</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Garraf</h3>
+                    <p class="spot-description">Playa de arena oscura muy protegida del viento. Punto clásico de salida para travesías hacia Cala Ginesta o Port Ginesta. Fondo mixto de arena y roca. Ideal para nadadores con experiencia que buscan recorridos costeros desafiantes.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-4 km</span>
+                        <span class="stat">🌊 Agua cristalina</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="garraf" data-water="salada" data-current="exigentes" data-name="Cala Morisca" data-travesia="3-6 km">
+                <img src="img/playa2.png" alt="Cala Morisca">
+                <div class="badge-container">
+                    <span class="badge region-garraf">Garraf</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-strong">Corrientes exigentes</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Cala Morisca</h3>
+                    <p class="spot-description">Cala pequeña rodeada de vegetación y acantilados. Ideal para nadadores experimentados que buscan travesías largas bordeando el macizo del Garraf. Entorno salvaje, aguas profundas y sensación de aventura.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 3-6 km</span>
+                        <span class="stat">⛰️ Entorno virgen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ZONA SITGES (incluida en GARRAF para efectos prácticos) ==================== -->
+            <div class="swim-card" data-region="garraf" data-water="salada" data-current="tranquilas" data-name="Playa de Balmins (Sitges)" data-travesia="1-3 km">
+                <img src="img/playa3.png" alt="Playa de Balmins">
+                <div class="badge-container">
+                    <span class="badge region-garraf">Garraf</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Balmins</h3>
+                    <p class="spot-description">Configuración en forma de concha que la protege del oleaje. Muy popular entre nadadores de fondo por su fácil acceso y corrientes suaves. Arena fina y ambiente relajado, perfecta para largas distancias sin sobresaltos.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-3 km</span>
+                        <span class="stat">🏖️ Acceso fácil</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="garraf" data-water="salada" data-current="moderadas" data-name="Playa de Aiguadolç" data-travesia="2-5 km">
+                <img src="img/playa4.png" alt="Playa de Aiguadolç">
+                <div class="badge-container">
+                    <span class="badge region-garraf">Garraf</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-moderate">Corrientes moderadas</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Aiguadolç</h3>
+                    <p class="spot-description">Situada junto al puerto, es una playa alargada. Perfecta para nadar paralelo a la costa o conectar con la Playa de la Barra. Menos masificada que otras zonas, ofrece aguas limpias y buena orientación.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-5 km</span>
+                        <span class="stat">🚤 Junto puerto deportivo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="garraf" data-water="salada" data-current="tranquilas" data-name="Playa de Terramar" data-travesia="1-2.5 km">
+                <img src="img/playa5.png" alt="Playa de Terramar">
+                <div class="badge-container">
+                    <span class="badge region-garraf">Garraf</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Terramar</h3>
+                    <p class="spot-description">Arena fina y fondo de suave pendiente. Ambiente deportivo, una de las favoritas para entrenamientos matutinos sin preocuparse por las rocas. Ideal para sesiones de técnica y nado continuo.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-2.5 km</span>
+                        <span class="stat">🏊‍♂️ Ambiente deportivo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MARESME ==================== -->
+            <div class="swim-card" data-region="maresme" data-water="salada" data-current="tranquilas" data-name="Playa de Ocata (El Masnou)" data-travesia="3-8 km">
+                <img src="img/playa6.png" alt="Playa de Ocata">
+                <div class="badge-container">
+                    <span class="badge region-maresme">Maresme</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Ocata</h3>
+                    <p class="spot-description">Bandera Azul. Extensa (unos 3 km) y de aguas tranquilas. Perfecta para nadar largas distancias sin interrupciones, ideal para entrenamientos de fondo y series sin preocuparse por giros.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 3-8 km</span>
+                        <span class="stat">🏅 Bandera Azul</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="maresme" data-water="salada" data-current="moderadas" data-name="Cala Roca Grossa (Calella)" data-travesia="1.5-3 km">
+                <img src="img/playa7.png" alt="Cala Roca Grossa">
+                <div class="badge-container">
+                    <span class="badge region-maresme">Maresme</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-moderate">Corrientes moderadas</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Cala Roca Grossa / Les Roques</h3>
+                    <p class="spot-description">Conjunto de calas rodeadas de acantilados y pinos. Agua cristalina y fondo rocoso. La Cala d'en Pere (nudista) es especialmente tranquila. Ideal para nadadores que buscan entorno natural y aguas transparentes.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1.5-3 km</span>
+                        <span class="stat">🏞️ Agua cristalina</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="maresme" data-water="salada" data-current="tranquilas" data-name="Playa de Les Barques (Sant Pol)" data-travesia="0.8-2 km">
+                <img src="img/playa8.png" alt="Playa de Les Barques">
+                <div class="badge-container">
+                    <span class="badge region-maresme">Maresme</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Les Barques</h3>
+                    <p class="spot-description">Bahía pequeña rodeada de casas blancas. Segura para nadar en círculos o hacer series cerca de la orilla. Ambiente tranquilo, excelente para sesiones controladas y nadadores de todos los niveles.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 0.8-2 km</span>
+                        <span class="stat">🏡 Entorno pintoresco</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="maresme" data-water="salada" data-current="moderadas" data-name="Playa de Cavaió (Canet de Mar)" data-travesia="2-4 km">
+                <img src="img/playa9.png" alt="Playa de Cavaió">
+                <div class="badge-container">
+                    <span class="badge region-maresme">Maresme</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-moderate">Corrientes moderadas</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Cavaió</h3>
+                    <p class="spot-description">Una de las más largas del municipio. Menos oleaje que las playas del sur. Punto habitual para nadadores locales que buscan estabilidad y rutas paralelas a la costa.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-4 km</span>
+                        <span class="stat">🌊 Oleaje moderado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="maresme" data-water="salada" data-current="tranquilas" data-name="Playa dels Pins (Pineda de Mar)" data-travesia="2-5 km">
+                <img src="img/playa10.png" alt="Playa dels Pins">
+                <div class="badge-container">
+                    <span class="badge region-maresme">Maresme</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa dels Pins</h3>
+                    <p class="spot-description">Playa ancha con arena gruesa. Cuenta con Base Náutica, facilitando el acceso para nadadores que buscan punto de apoyo. Aguas tranquilas ideales para entrenamientos organizados.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-5 km</span>
+                        <span class="stat">⚓ Base Náutica</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BARCELONA CIUDAD ==================== -->
+            <div class="swim-card" data-region="barcelona" data-water="salada" data-current="tranquilas" data-name="Playa de Bogatell" data-travesia="1-4 km">
+                <img src="img/playa11.png" alt="Playa de Bogatell">
+                <div class="badge-container">
+                    <span class="badge region-barcelona">Barcelona</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Bogatell</h3>
+                    <p class="spot-description">Favorita de los deportistas locales. Amplia, limpia y con buena calidad de agua. Fácil nadar paralelo a la costa sin aglomeraciones. Ambiente urbano pero excelente para sesiones de resistencia.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-4 km</span>
+                        <span class="stat">🏙️ Deportiva</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="barcelona" data-water="salada" data-current="tranquilas" data-name="Playa de la Mar Bella" data-travesia="1-3 km">
+                <img src="img/playa12.png" alt="Playa de la Mar Bella">
+                <div class="badge-container">
+                    <span class="badge region-barcelona">Barcelona</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de la Mar Bella</h3>
+                    <p class="spot-description">Zona nudista oficial y Base Náutica Municipal. Muy frecuentada por clubs de natación locales. Ambiente joven, aguas tranquilas y servicios para triatletas.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-3 km</span>
+                        <span class="stat">🏊‍♀️ Clubes de natación</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="barcelona" data-water="salada" data-current="tranquilas" data-name="Playa de Sant Sebastià" data-travesia="2-5 km">
+                <img src="img/playa13.png" alt="Playa de Sant Sebastià">
+                <div class="badge-container">
+                    <span class="badge region-barcelona">Barcelona</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Sant Sebastià</h3>
+                    <p class="spot-description">La más grande y cercana al Club Natació Barcelona. Punto histórico de encuentro para nadadores de fondo. Ideal para rutas urbanas con apoyo logístico.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-5 km</span>
+                        <span class="stat">🏆 Histórica</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="barcelona" data-water="salada" data-current="tranquilas" data-name="Playa de Nova Icària" data-travesia="1.5-3 km">
+                <img src="img/playa14.png" alt="Playa de Nova Icària">
+                <div class="badge-container">
+                    <span class="badge region-barcelona">Barcelona</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Nova Icària</h3>
+                    <p class="spot-description">Resguardada por el Puerto Olímpico, oleaje mínimo. Funciona como una "piscina natural" gigante. Perfecta para principiantes y entrenamientos en aguas muy calmadas.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1.5-3 km</span>
+                        <span class="stat">🏊‍♂️ Piscina natural</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="barcelona" data-water="salada" data-current="tranquilas" data-name="Zona de Banys del Fòrum" data-travesia="0.5-1.5 km">
+                <img src="img/playa15.png" alt="Banys del Fòrum">
+                <div class="badge-container">
+                    <span class="badge region-barcelona">Barcelona</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Zona de Banys del Fòrum</h3>
+                    <p class="spot-description">Piscina de agua salada marina abierta al mar. Única en Europa con acceso para sillas de ruedas. Aguas extremadamente calmadas, ideal para iniciación y recuperación.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 0.5-1.5 km</span>
+                        <span class="stat">♿ Accesible</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BAIX LLOBREGAT ==================== -->
+            <div class="swim-card" data-region="baixllobregat" data-water="salada" data-current="moderadas" data-name="Playa de Castelldefels" data-travesia="4-10 km">
+                <img src="img/playa16.png" alt="Playa de Castelldefels">
+                <div class="badge-container">
+                    <span class="badge region-baix">Baix Llobregat</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-moderate">Corrientes moderadas</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Castelldefels</h3>
+                    <p class="spot-description">Unos 5 km de longitud. Perfecta para nadar distancias largas sin tener que darse la vuelta. Tramo La Pineda y El Baixador son los más concurridos, fondo arenoso y excelente para maratones de natación.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 4-10 km</span>
+                        <span class="stat">🏖️ 5 km de arena</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="baixllobregat" data-water="salada" data-current="tranquilas" data-name="Playa de Gavá Mar" data-travesia="2-5 km">
+                <img src="img/playa17.png" alt="Playa de Gavá Mar">
+                <div class="badge-container">
+                    <span class="badge region-baix">Baix Llobregat</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Gavá Mar</h3>
+                    <p class="spot-description">Exclusiva, con dunas recuperadas. Playa muy ancha, ideal para nadar en entorno más natural. Aguas limpias y ambiente menos masificado que otras zonas urbanas.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-5 km</span>
+                        <span class="stat">🌾 Dunas protegidas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="baixllobregat" data-water="salada" data-current="exigentes" data-name="Playa de Cal Francès (Viladecans)" data-travesia="3-7 km">
+                <img src="img/playa18.png" alt="Playa de Cal Francès">
+                <div class="badge-container">
+                    <span class="badge region-baix">Baix Llobregat</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-strong">Corrientes exigentes</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de Cal Francès</h3>
+                    <p class="spot-description">Playa virgen galardonada. Acceso restringido caminando. Ideal para nadar en soledad en un entorno semisalvaje, aguas más abiertas y con dinámica de oleaje natural.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 3-7 km</span>
+                        <span class="stat">🏞️ Entorno virgen</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="baixllobregat" data-water="salada" data-current="moderadas" data-name="Playa de la Ricarda - Ca l'Arana" data-travesia="2-6 km">
+                <img src="img/playa19.png" alt="Playa de la Ricarda">
+                <div class="badge-container">
+                    <span class="badge region-baix">Baix Llobregat</span>
+                    <span class="badge water-salada">🌊 Salada</span>
+                    <span class="badge current-moderate">Corrientes moderadas</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Playa de la Ricarda</h3>
+                    <p class="spot-description">Situada en el Delta del Llobregat. Playa protegida con uso restringido. Paisaje espectacular y agua muy limpia, ideal para nadar en armonía con la naturaleza.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-6 km</span>
+                        <span class="stat">🐦 Delta protegido</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="baixllobregat" data-water="dulce" data-current="tranquilas" data-name="L'Estany de Gavá" data-travesia="1-3 km">
+                <img src="img/playa20.png" alt="L'Estany de Gavá">
+                <div class="badge-container">
+                    <span class="badge region-baix">Baix Llobregat</span>
+                    <span class="badge water-dulce">💧 Agua Dulce</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>L'Estany de Gavá</h3>
+                    <p class="spot-description">Laguna litoral de agua dulce en el Delta del Llobregat. Separada del mar por una franja de arena. Espacio natural protegido, ideal para nadar en agua dulce sin alejarse de la costa, aguas plácidas.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-3 km</span>
+                        <span class="stat">🏞️ Laguna natural</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== AGUA DULCE (PANTANOS) ==================== -->
+            <div class="swim-card" data-region="aguadulce" data-water="dulce" data-current="tranquilas" data-name="Estany de Banyoles" data-travesia="3-8 km">
+                <img src="img/playa21.png" alt="Estany de Banyoles">
+                <div class="badge-container">
+                    <span class="badge region-dulce">Agua Dulce</span>
+                    <span class="badge water-dulce">💧 Agua Dulce</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Estany de Banyoles</h3>
+                    <p class="spot-description">La joya del agua dulce en Cataluña. Lago natural más grande de Cataluña. Aguas cristalinas y tranquilas. Zonas habilitadas para el baño, sede de competiciones internacionales de aguas abiertas.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 3-8 km</span>
+                        <span class="stat">🏅 Sede de campeonatos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="aguadulce" data-water="dulce" data-current="tranquilas" data-name="Embalse de la Baells" data-travesia="2-5 km">
+                <img src="img/playa22.png" alt="Embalse de la Baells">
+                <div class="badge-container">
+                    <span class="badge region-dulce">Agua Dulce</span>
+                    <span class="badge water-dulce">💧 Agua Dulce</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Embalse de la Baells</h3>
+                    <p class="spot-description">Pantano de montaña con carril habilitado para natación en aguas abiertas. Paisaje espectacular, entorno pirenaico, aguas frías pero muy limpias.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-5 km</span>
+                        <span class="stat">🏔️ Entorno de montaña</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="aguadulce" data-water="dulce" data-current="tranquilas" data-name="Pantano de Sau" data-travesia="2-6 km">
+                <img src="img/playa23.png" alt="Pantano de Sau">
+                <div class="badge-container">
+                    <span class="badge region-dulce">Agua Dulce</span>
+                    <span class="badge water-dulce">💧 Agua Dulce</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Pantano de Sau</h3>
+                    <p class="spot-description">El más famoso. Club Náutico Vic Sau permite acceso para nadar. Icónica imagen del campanario asomando. Aguas tranquilas y paisajes únicos.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 2-6 km</span>
+                        <span class="stat">⛪ Campanario emblemático</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swim-card" data-region="aguadulce" data-water="dulce" data-current="tranquilas" data-name="Embalse de Vallforners" data-travesia="1-2.5 km">
+                <img src="img/playa24.png" alt="Embalse de Vallforners">
+                <div class="badge-container">
+                    <span class="badge region-dulce">Agua Dulce</span>
+                    <span class="badge water-dulce">💧 Agua Dulce</span>
+                    <span class="badge current-calm">Corrientes suaves</span>
+                </div>
+                <div class="swim-info">
+                    <h3>Embalse de Vallforners</h3>
+                    <p class="spot-description">Situado en Montseny. Pequeño embalse rodeado de bosque, aguas frescas y perfecto para sesiones técnicas en un entorno de máxima tranquilidad.</p>
+                    <div class="spot-stats">
+                        <span class="stat">🏊 Travesía aprox: 1-2.5 km</span>
+                        <span class="stat">🌲 Reserva natural</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-routes-message" id="noRoutesMessage">
+            <div class="message-content">
+                <h3>No hay zonas que coincidan</h3>
+                <p>Prueba con otros filtros o limpia la búsqueda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN COMPARTIR RUTAS (misma estructura que bike) -->
+<section class="share-route">
+    <div class="container">
+        <h2>Comparte tus Zonas de Natación</h2>
+        <p class="section-subtitle">¿Conoces una cala o embalse increíble? Compártelo con la comunidad TriBarcelona</p>
+        <div class="share-grid">
+            <form class="route-form">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="spot-name">Nombre de la Zona</label>
+                    <input type="text" id="spot-name" placeholder="Ej: Cala Morisca">
+                </div>
+                <div class="form-group">
+                    <label for="description">Descripción / Sugerencia</label>
+                    <textarea id="description" rows="4" placeholder="Cuéntanos sobre la playa, corrientes, distancia recomendada..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Sugerencia</button>
+            </form>
+            <div class="info-column">
+                <div class="info-box contact-box">
+                    <h3>Email</h3>
+                    <p>Contáctanos directamente</p>
+                    <a href="mailto:info@tribcn.com" class="email-link">info@tribcn.com</a>
+                </div>
+                <div class="info-box clubs-box">
+                    <h3>¿Entrenando para un triatlón?</h3>
+                    <p><strong>Encuentra tu club más cercano</strong> y mejora tu técnica en aguas abiertas.</p>
+                    <a href="https://www.triatlo.org/clubs/" target="_blank" class="club-link">Ver clubs de la Federación Catalana →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bike-footer">
+    <div class="container">
+        <p>© 2024 TRIBCN - Comunidad de triatlón en Barcelona</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterToggle = document.getElementById('filterToggle');
+        const filtersPanel = document.getElementById('filtersPanel');
+        const searchInput = document.getElementById('searchInput');
+        const swimCards = document.querySelectorAll('.swim-card');
+        const noRoutesMessage = document.getElementById('noRoutesMessage');
+        const clearFilters = document.getElementById('clearFilters');
+        const applyFilters = document.getElementById('applyFilters');
+        const regionCheckboxes = document.querySelectorAll('.region-filter');
+        const waterCheckboxes = document.querySelectorAll('.watertype-filter');
+        const currentCheckboxes = document.querySelectorAll('.current-filter');
+
+        filterToggle.addEventListener('click', function() {
+            filtersPanel.classList.toggle('show');
+            this.classList.toggle('active');
+        });
+
+        function filterSpots() {
+            const selectedRegions = Array.from(regionCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+            const selectedWater = Array.from(waterCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+            const selectedCurrent = Array.from(currentCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+            swimCards.forEach(card => {
+                const region = card.dataset.region;
+                const water = card.dataset.water;
+                const current = card.dataset.current;
+                const name = card.dataset.name.toLowerCase();
+
+                const matchesRegion = selectedRegions.length === 0 || selectedRegions.includes(region);
+                const matchesWater = selectedWater.length === 0 || selectedWater.includes(water);
+                const matchesCurrent = selectedCurrent.length === 0 || selectedCurrent.includes(current);
+                const matchesSearch = searchTerm === '' || name.includes(searchTerm) || card.querySelector('h3').innerText.toLowerCase().includes(searchTerm);
+
+                if (matchesRegion && matchesWater && matchesCurrent && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            noRoutesMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        applyFilters.addEventListener('click', filterSpots);
+        searchInput.addEventListener('input', filterSpots);
+        clearFilters.addEventListener('click', function() {
+            regionCheckboxes.forEach(cb => cb.checked = false);
+            waterCheckboxes.forEach(cb => cb.checked = false);
+            currentCheckboxes.forEach(cb => cb.checked = false);
+            searchInput.value = '';
+            filterSpots();
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!filtersPanel.contains(event.target) && !filterToggle.contains(event.target)) {
+                filtersPanel.classList.remove('show');
+                filterToggle.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>

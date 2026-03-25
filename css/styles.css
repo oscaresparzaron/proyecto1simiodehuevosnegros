@@ -1,0 +1,522 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+color: white;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: white;
+}
+
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+.navbar a:hover {
+    font-weight: 700;
+}
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: font-weight 0.15s ease;
+}
+
+.logo {
+    height: 40px;
+}
+
+
+.hero {
+    height: calc(100vh - 80px);
+    background-image: url("../img/hero-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 120px;
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-weight: bold;
+}
+
+.hero h1 span {
+    color: red;
+}
+
+.hero p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 260px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+.hero-logo {
+    width: 300px; /* ajusta tamaño */
+    max-width: 80%;
+    margin-bottom: 20px;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 120px;
+}
+.hero {
+    height: calc(100vh - 80px);
+}
+.featured-routes {
+    padding: 100px 60px;
+    background: #f8f8f8;
+    color: black;
+    text-align: center;
+}
+
+.featured-routes h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+
+.filters {
+    display: inline-flex;
+    background: #eee;
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 50px;
+}
+
+.filters button {
+    border: none;
+    background: transparent;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.filters .active {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.route-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: left;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.route-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    border-color: #d90000;
+}
+
+.route-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.route-card:hover img {
+    transform: scale(1.05);
+}
+
+.route-card h3 {
+    padding: 15px 20px 5px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.route-card:hover h3 {
+    color: #d90000;
+}
+
+.route-card p {
+    padding: 0 20px 20px;
+    color: #666;
+}
+
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.badge.easy {
+    background: #d4f8d4;
+    color: #2e7d32;
+}
+.badge.moderate {
+    background: #fff0c2;
+    color: #f57c00;
+}
+.badge.hard {
+    background: #ffd6d6;
+    color: #c62828;
+}
+
+
+.route-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.route-card:hover::before {
+    opacity: 1;
+}
+.share-route {
+    padding: 100px 60px;
+    background: white;
+    color: black;
+}
+
+.share-route h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 16px;
+}
+
+
+.share-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.route-form {
+    background: #f8f8f8;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 15px;
+}
+
+.route-form input,
+.route-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.route-form input:focus,
+.route-form textarea:focus {
+    outline: none;
+    border-color: #d90000;
+    box-shadow: 0 0 0 3px rgba(217, 0, 0, 0.1);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: #d90000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #b30000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(217, 0, 0, 0.2);
+}
+
+
+.info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-box {
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.contact-box {
+    background: #f0f7ff;
+    border-left: 5px solid #0066cc;
+}
+
+.clubs-box {
+    background: #fff0f0;
+    border-left: 5px solid #d90000;
+}
+
+.info-box h3 {
+    color: #333;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.info-box p {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.club-text {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 3px solid #d90000;
+}
+.email-link {
+    display: inline-block;
+    color: #0066cc;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 18px;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+
+.email-link:hover {
+    color: #004999;
+    text-decoration: underline;
+}
+
+.club-link {
+    display: inline-block;
+    background: #d90000;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.club-link:hover {
+    background: #b30000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(217, 0, 0, 0.2);
+}
+
+
+@media (max-width: 768px) {
+    .share-route {
+        padding: 60px 20px;
+    }
+
+    .share-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .route-form {
+        padding: 25px;
+    }
+
+    .info-box {
+        padding: 25px;
+    }
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 260px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card img {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+.logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.logo-link:hover .logo {
+    opacity: 0.8;
+}
+.hero-logo-link {
+    display: inline-block;
+    cursor: pointer;
+}
+.hero-logo-link:hover .hero-logo {
+    opacity: 0.85;
+}
+.no-routes-message {
+    display: none;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f9f9;
+    border-radius: 15px;
+    border: 2px dashed #ddd;
+}
+
+.no-routes-message.show {
+    display: block;
+}
+
+.message-content {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.message-content h3 {
+    color: #d90000;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.message-content p {
+    color: #666;
+    font-size: 16px;
+}
+
+
+.route-card.hidden {
+    display: none;
+}
+h1, h2, h3, h4, h5, h6, p, a, button, input, textarea {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+p, a, button, label {
+    font-weight: 400;
+}
+
+.navbar a {
+    font-weight: 500;
+}

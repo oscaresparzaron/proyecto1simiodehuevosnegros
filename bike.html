@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIBCN - Ciclismo en Barcelona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/bikestyle.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo-link">
+        <img src="img/logo1.png" alt="TRIBCN Logo" class="logo">
+    </a>
+    <nav>
+        <a href="posts.html">Posts</a>
+        <a href="add.route.html">Añadir Ruta</a>
+        <a href="run.html">Run</a>
+        <a href="swim.html">Swim</a>
+        <a href="bike.html" class="active">Bike</a>
+        <a href="highlightedtoday.html">Destacado Hoy</a>
+    </nav>
+</header>
+
+<section class="page-header bike-header" style="background-image: url('img/headerbike.jpg');">
+    <div class="header-overlay"></div>
+    <div class="header-content">
+        <h1>Ciclismo en Barcelona</h1>
+        <p>Descubre las mejores rutas para bicicleta en el Maresme y sus alrededores</p>
+    </div>
+</section>
+
+<section class="filters-section">
+    <div class="container">
+        <div class="filters-header">
+            <button class="filter-toggle" id="filterToggle">
+                <span></span> Filtrar rutas
+            </button>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar ruta por nombre...">
+            </div>
+        </div>
+
+        <div class="filters-panel" id="filtersPanel">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <h4>Dificultad</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="difficulty-filter" value="facil">
+                            <span class="difficulty-badge easy">Fácil</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="difficulty-filter" value="moderado">
+                            <span class="difficulty-badge moderate">Moderado</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="difficulty-filter" value="dificil">
+                            <span class="difficulty-badge hard">Difícil</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Distancia máxima</h4>
+                    <div class="range-group">
+                        <input type="range" id="distanceRange" min="0" max="200" value="200" step="5">
+                        <div class="range-values">
+                            <span>0 km</span>
+                            <span id="distanceValue">200 km</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group filter-actions">
+                    <button class="btn-clear" id="clearFilters">Limpiar filtros</button>
+                    <button class="btn-apply" id="applyFilters">Aplicar filtros</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="routes-section">
+    <div class="container">
+        <div class="routes-grid-bike" id="routesGrid">
+
+            <!-- Ruta 1: Loop Maresme Norte -->
+            <a href="loopmaresme.html" class="route-card-bike" data-difficulty="moderado" data-name="Loop Maresme Norte" data-distance="82">
+                <img src="img/route1.jpg" alt="Loop Maresme Norte">
+                <span class="badge moderate">Moderado</span>
+                <div class="route-info">
+                    <h3>Loop Maresme Norte</h3>
+                    <p class="route-description">Ruta circular entre costa y interior del Maresme, rodadora y con repechos constantes</p>
+                    <div class="route-stats">
+                        <span class="stat">82 km</span>
+                        <span class="stat">850 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 2: Subida al Montseny -->
+            <a href="subidamontseny.html" class="route-card-bike" data-difficulty="dificil" data-name="Subida al Montseny" data-distance="115">
+                <img src="img/route2.jpg" alt="Subida al Montseny">
+                <span class="badge hard">Difícil</span>
+                <div class="route-info">
+                    <h3>Subida al Montseny</h3>
+                    <p class="route-description">Ruta exigente hacia el Montseny, con subidas largas y mucho desnivel.</p>
+                    <div class="route-stats">
+                        <span class="stat">115 km</span>
+                        <span class="stat">2100 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 3: Loop Vallès Oriental -->
+            <a href="loopvalles.html" class="route-card-bike" data-difficulty="facil" data-name="Loop Vallès Oriental" data-distance="90">
+                <img src="img/route3.jpg" alt="Loop Vallès Oriental">
+                <span class="badge easy">Fácil</span>
+                <div class="route-info">
+                    <h3>Loop Vallès Oriental</h3>
+                    <p class="route-description">Recorrido muy rodador por el Vallès Oriental, ideal para ritmo constante.</p>
+                    <div class="route-stats">
+                        <span class="stat">90 km</span>
+                        <span class="stat">450 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 4: Òrrius – Dosrius – Collet -->
+            <a href="orriusdosrius.html" class="route-card-bike" data-difficulty="moderado" data-name="Òrrius – Dosrius – Collet" data-distance="45">
+                <img src="img/route4.jpg" alt="Òrrius-Dosrius-Collet">
+                <span class="badge moderate">Moderado</span>
+                <div class="route-info">
+                    <h3>Òrrius – Dosrius – Collet</h3>
+                    <p class="route-description">Ruta corta pero intensa por el interior del Maresme, con subidas enlazadas.</p>
+                    <div class="route-stats">
+                        <span class="stat">45 km</span>
+                        <span class="stat">650 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 5: Santa Susanna – Garbí – Calella -->
+            <a href="santasusannagarbi.html" class="route-card-bike" data-difficulty="facil" data-name="Santa Susanna – Garbí – Calella" data-distance="35">
+                <img src="img/route5.jpg" alt="Santa Susanna-Garbí-Calella">
+                <span class="badge easy">Fácil</span>
+                <div class="route-info">
+                    <h3>Santa Susanna – Garbí – Calella</h3>
+                    <p class="route-description">Ruta costera suave entre Santa Susanna y Calella.</p>
+                    <div class="route-stats">
+                        <span class="stat">35 km</span>
+                        <span class="stat">300 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 6: Premià – Collsacreu – Bordoi – Parpers -->
+            <a href="premiaparpers.html" class="route-card-bike" data-difficulty="dificil" data-name="Premià – Collsacreu – Bordoi – Parpers" data-distance="125">
+                <img src="img/route6.jpg" alt="Premià-Collsacreu-Bordoi-Parpers">
+                <span class="badge hard">Difícil</span>
+                <div class="route-info">
+                    <h3>Premià – Collsacreu – Bordoi – Parpers</h3>
+                    <p class="route-description">Ruta de fondo con puertos clásicos del interior del Maresme.</p>
+                    <div class="route-stats">
+                        <span class="stat">125 km</span>
+                        <span class="stat">1850 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 7: Masnou – Blanes – Lloret – Tossa -->
+            <a href="masnoutossa.html" class="route-card-bike" data-difficulty="dificil" data-name="Masnou – Blanes – Lloret – Tossa" data-distance="170">
+                <img src="img/route7.jpg" alt="Masnou-Blanes-Lloret-Tossa">
+                <span class="badge hard">Difícil</span>
+                <div class="route-info">
+                    <h3>Masnou – Blanes – Lloret – Tossa</h3>
+                    <p class="route-description">Ruta larga por la Costa Brava con vistas espectaculares y subidas duras.</p>
+                    <div class="route-stats">
+                        <span class="stat">170 km</span>
+                        <span class="stat">2200 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 8: Masnou – Calella -->
+            <a href="masnoucalella.html" class="route-card-bike" data-difficulty="facil" data-name="Masnou – Calella" data-distance="60">
+                <img src="img/route8.jpg" alt="Masnou-Calella">
+                <span class="badge easy">Fácil</span>
+                <div class="route-info">
+                    <h3>Masnou – Calella</h3>
+                    <p class="route-description">Ruta costera lineal y muy rodadora, ideal para salidas tranquilas.</p>
+                    <div class="route-stats">
+                        <span class="stat">60 km</span>
+                        <span class="stat">200 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 9: Santa Susanna – Mataró y vuelta por el interior -->
+            <a href="santasusannamat.html" class="route-card-bike" data-difficulty="facil" data-name="Santa Susanna – Mataró" data-distance="50">
+                <img src="img/route9.jpg" alt="Santa Susanna-Mataró interior">
+                <span class="badge easy">Fácil</span>
+                <div class="route-info">
+                    <h3>Santa Susanna – Mataró y vuelta por el interior</h3>
+                    <p class="route-description">Costa hasta Mataró y regreso interior por carreteras tranquilas.</p>
+                    <div class="route-stats">
+                        <span class="stat">50 km</span>
+                        <span class="stat">⛰️ 350 m+</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ruta 10: Argentona – Parpers – Sant Bartomeu -->
+            <a href="argentonaparpers.html" class="route-card-bike" data-difficulty="dificil" data-name="Argentona – Parpers – Sant Bartomeu" data-distance="55">
+                <img src="img/route10.jpg" alt="Argentona-Parpers-Sant Bartomeu">
+                <span class="badge hard">Difícil</span>
+                <div class="route-info">
+                    <h3>Argentona – Parpers – Sant Bartomeu</h3>
+                    <p class="route-description">Ruta intensa con subidas exigentes y poco descanso.</p>
+                    <div class="route-stats">
+                        <span class="stat">55 km</span>
+                        <span class="stat">⛰️ 1350 m+</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="no-routes-message" id="noRoutesMessage">
+            <div class="message-content">
+                <h3>No hay rutas que coincidan</h3>
+                <p>Prueba con otros filtros o limpia la búsqueda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN COMPARTIR RUTAS (copiada del index.html) -->
+<section class="share-route">
+    <div class="container">
+        <h2>Comparte tus Rutas</h2>
+        <p class="section-subtitle">
+            ¿Conoces una ruta increíble? Compártela con la comunidad TriBarcelona
+        </p>
+
+        <div class="share-grid">
+            <form class="route-form">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="route-name">Nombre de la Ruta</label>
+                    <input type="text" id="route-name" placeholder="Ej: Loop Maresme Norte">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción / Sugerencia</label>
+                    <textarea id="description" rows="4" placeholder="Cuéntanos sobre la ruta, ubicación, características especiales..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Sugerencia</button>
+            </form>
+
+            <div class="info-column">
+                <div class="info-box contact-box">
+                    <h3>Email</h3>
+                    <p>Contáctanos directamente</p>
+                    <a href="mailto:info@tribcn.com" class="email-link">info@tribcn.com</a>
+                </div>
+
+                <div class="info-box clubs-box">
+                    <h3>¿Pensando en preparar una prueba?</h3>
+                    <p><strong>Encuentra tu club más cercano</strong> y únete a la comunidad. ¡Es mejor no entrenar solo!</p>
+                    <a href="https://www.triatlo.org/clubs/" target="_blank" class="club-link">
+                        Ver clubs de la Federación Catalana →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bike-footer">
+    <div class="container">
+        <p>© 2024 TRIBCN - Comunidad de triatlón en Barcelona</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterToggle = document.getElementById('filterToggle');
+        const filtersPanel = document.getElementById('filtersPanel');
+        const searchInput = document.getElementById('searchInput');
+        const routeCards = document.querySelectorAll('.route-card-bike');
+        const noRoutesMessage = document.getElementById('noRoutesMessage');
+        const distanceRange = document.getElementById('distanceRange');
+        const distanceValue = document.getElementById('distanceValue');
+        const clearFilters = document.getElementById('clearFilters');
+        const applyFilters = document.getElementById('applyFilters');
+        const difficultyCheckboxes = document.querySelectorAll('.difficulty-filter');
+
+        // Toggle panel de filtros
+        filterToggle.addEventListener('click', function() {
+            filtersPanel.classList.toggle('show');
+            this.classList.toggle('active');
+        });
+
+        // Actualizar valor de distancia
+        distanceRange.addEventListener('input', function() {
+            distanceValue.textContent = this.value + ' km';
+        });
+
+        // Función principal de filtrado
+        function applyFiltering() {
+            // Obtener dificultades seleccionadas
+            const selectedDifficulties = [];
+            difficultyCheckboxes.forEach(cb => {
+                if (cb.checked) {
+                    selectedDifficulties.push(cb.value);
+                }
+            });
+
+            // Obtener distancia máxima
+            const maxDistance = parseInt(distanceRange.value);
+
+            // Obtener término de búsqueda
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            routeCards.forEach(card => {
+                const cardDifficulty = card.dataset.difficulty;
+                const cardDistance = parseInt(card.dataset.distance);
+                const cardName = card.dataset.name.toLowerCase();
+
+                // Verificar cada filtro
+                const matchesDifficulty = selectedDifficulties.length === 0 || selectedDifficulties.includes(cardDifficulty);
+                const matchesDistance = cardDistance <= maxDistance;
+                const matchesSearch = searchTerm === '' || cardName.includes(searchTerm);
+
+                // Mostrar u ocultar
+                if (matchesDifficulty && matchesDistance && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Mostrar mensaje si no hay resultados
+            if (visibleCount === 0) {
+                noRoutesMessage.style.display = 'block';
+            } else {
+                noRoutesMessage.style.display = 'none';
+            }
+        }
+
+        // Event listeners para filtros
+        applyFilters.addEventListener('click', applyFiltering);
+
+        // Búsqueda en tiempo real
+        searchInput.addEventListener('input', applyFiltering);
+
+        // Limpiar filtros
+        clearFilters.addEventListener('click', function() {
+            difficultyCheckboxes.forEach(cb => cb.checked = false);
+            distanceRange.value = 200;
+            distanceValue.textContent = '200 km';
+            searchInput.value = '';
+            applyFiltering();
+        });
+
+        // Cerrar panel al hacer click fuera
+        document.addEventListener('click', function(event) {
+            if (!filtersPanel.contains(event.target) && !filterToggle.contains(event.target)) {
+                filtersPanel.classList.remove('show');
+                filterToggle.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
